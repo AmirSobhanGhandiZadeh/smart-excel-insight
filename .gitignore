@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+
+uploads/
+reports/
+charts/
+static/generated/
+
+.DS_Store

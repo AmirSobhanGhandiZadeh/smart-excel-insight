@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Excel Insight</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Smart Excel Insight</p>
+        <h1>Upload an Excel file and get instant business insights</h1>
+        <p class="subtext">
+          A small but polished portfolio project for shipment analytics, reporting, and data handling.
+        </p>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="card upload-card">
+      <form method="POST" enctype="multipart/form-data" class="upload-form">
+        <label for="file">Choose Excel file</label>
+        <input type="file" id="file" name="file" accept=".xlsx,.xls" required>
+        <button type="submit">Analyze File</button>
+      </form>
+    </section>
+
+    {% if result %}
+      <section class="card">
+        <div class="section-header">
+          <h2>Summary</h2>
+          <span class="badge">{{ result.original_filename }}</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span>Total Shipments</span>
+            <strong>{{ result.metrics.total_shipments }}</strong>
+          </div>
+          <div class="metric">
+            <span>Total Cost</span>
+            <strong>{{ result.metrics.total_cost }}</strong>
+          </div>
+          <div class="metric">
+            <span>Average Cost</span>
+            <strong>{{ result.metrics.avg_cost }}</strong>
+          </div>
+          <div class="metric">
+            <span>Delivery Rate</span>
+            <strong>{{ result.metrics.delivery_rate }}%</strong>
+          </div>
+          <div class="metric">
+            <span>Total Weight</span>
+            <strong>{{ result.metrics.total_weight }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Status Distribution</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in result.status_rows %}
+              <tr>
+                <td>{{ row.status }}</td>
+                <td>{{ row.count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="chart-grid">
+          <img src="{{ result.charts.status_chart }}" alt="Status chart">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Top Routes</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Origin</th>
+              <th>Destination</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in result.top_routes %}
+              <tr>
+                <td>{{ row.origin }}</td>
+                <td>{{ row.destination }}</td>
+                <td>{{ row.count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Monthly Trend</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in result.monthly_rows %}
+              <tr>
+                <td>{{ row.month }}</td>
+                <td>{{ row.count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="chart-grid">
+          <img src="{{ result.charts.monthly_trend_chart }}" alt="Monthly trend chart">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Cost by Origin</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Origin</th>
+              <th>Total Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in result.origin_rows %}
+              <tr>
+                <td>{{ row.origin }}</td>
+                <td>{{ row.cost }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="chart-grid">
+          <img src="{{ result.charts.origin_chart }}" alt="Origin cost chart">
+        </div>
+
+        <div class="download-box">
+          <a class="download-link" href="{{ result.download_report }}" download>Download text report</a>
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</body>
+</html>
