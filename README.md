@@ -1,57 +1,71 @@
-# Smart Excel Insight
+# 📦 Smart Excel Insight
 
-A small but polished Python project that generates fake shipment data, analyzes Excel files, creates charts, and renders a simple web dashboard.
+A professional portfolio-ready Flask application for analyzing shipment Excel files and generating business insights.
 
-## Features
+---
 
-- Generate fake shipment data
-- Analyze Excel files
-- Summary metrics
-- Status distribution
-- Top routes
-- Monthly trend
-- Cost by origin
-- Web dashboard with Flask
-- Export text report
+## ✨ Features
 
-## Tech Stack
+- Upload Excel shipment files
+- Business KPI analysis
+- Delivery rate calculation
+- Route analysis
+- PDF report export
+- Clean Flask architecture
+- Docker support
+- Unit tests with pytest
+
+---
+
+## 🧰 Tech Stack
 
 - Python
 - Flask
-- pandas
-- openpyxl
-- matplotlib
+- Pandas
+- ReportLab
+- Pytest
+- Docker
 
-## Setup
+---
 
-### 1. Create and activate a virtual environment
+## 🚀 Quick Start
+
+### Clone repository
 
 ```bash
+git clone <your-repo-url>
+cd smart-excel-insight
+Create virtual environment
 python -m venv .venv
-2. Install dependencies
+Install dependencies
 pip install -r requirements.txt
-3. Generate sample data
-python generate_fake_data.py --rows 200 --output fake_shipments.xlsx --seed 42
-4. Run the web app
-python app.py
+Run application
+python run.py
 
 Open:
 
 http://127.0.0.1:5000
-Project Structure
-generate_fake_data.py → creates sample Excel data
-analyzer.py → core analysis logic
-app.py → Flask dashboard
-templates/index.html → web UI
-static/style.css → styling
-Notes
+🧪 Run Tests
+pytest
+🐳 Docker
 
-You can upload any Excel file that contains these columns:
+Build image:
 
-shipment_id
-date
-origin
-destination
-weight_kg
-cost
-status
+docker build -t smart-excel-insight .
+
+Run container:
+
+docker run -p 5000:5000 smart-excel-insight
+📁 Project Structure
+app/
+tests/
+uploads/
+reports/
+🎯 Purpose
+
+Built as a portfolio project focused on:
+
+business process thinking
+data analysis
+automation mindset
+clean backend architecture
